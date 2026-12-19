@@ -1,0 +1,12 @@
+# Local MongoDB for ShopEZ:  docker compose up -d
+services:
+  mongo:
+    image: mongo:8
+    container_name: shopez-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - shopez-mongo-data:/data/db
+volumes:
+  shopez-mongo-data:
